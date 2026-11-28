@@ -462,6 +462,22 @@
             line-height: 1.8;
         }
 
+        .about__gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .about__img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            object-fit: cover;
+            height: 220px;
+            display: block;
+        }
+
         .about__stats {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -574,6 +590,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .product-card__price {
@@ -583,18 +601,20 @@
         }
 
         .product-card__btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(0, 229, 255, 0.1);
-            border: 1px solid rgba(0, 229, 255, 0.2);
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.2);
             cursor: pointer;
             transition: var(--transition);
             color: var(--accent-cyan);
-            font-size: 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .product-card__btn:hover {
@@ -779,6 +799,7 @@
             font-weight: 700;
             font-size: 1.1rem;
             color: var(--accent-cyan);
+            flex-shrink: 0;
         }
 
         .bonus__rules {
@@ -871,6 +892,8 @@
         .contact-item__value {
             font-size: 1rem;
             font-weight: 500;
+            overflow-wrap: break-word;
+            word-break: break-word;
         }
 
         .socials {
@@ -960,6 +983,13 @@
             margin-top: 8px;
         }
 
+        .form-status {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            min-height: 1.2em;
+        }
+
         /* ===== FOOTER ===== */
         .footer {
             padding: 40px 0;
@@ -989,9 +1019,9 @@
             }
 
             .promos__grid .promo-card:last-child {
-                grid-column: span 2;
-                max-width: 50%;
-                margin: 0 auto;
+                grid-column: 1 / -1;
+                max-width: 100%;
+                margin: 0;
             }
         }
 
@@ -1040,12 +1070,17 @@
             }
 
             .hero__title {
-                font-size: 2.2rem;
+                font-size: clamp(1.9rem, 8vw, 2.4rem);
             }
 
             .about__content {
                 grid-template-columns: 1fr;
                 gap: 40px;
+            }
+
+            .about__gallery {
+                grid-template-columns: 1fr;
+                gap: 12px;
             }
 
             .catalog__grid {
@@ -1100,6 +1135,15 @@
             .contact-form {
                 padding: 24px;
             }
+
+            .bonus__rules {
+                padding: 24px;
+            }
+
+            .about__img {
+                height: auto;
+                aspect-ratio: 16 / 10;
+            }
         }
     </style>
 </head>
@@ -1108,7 +1152,7 @@
     <!-- HEADER -->
     <header class="header" id="header">
         <div class="container header__inner">
-            <a href="#" class="logo">
+            <a href="#hero" class="logo">
                 <div class="logo__icon">⚡</div>
                 <span class="logo__text">TechnoStore</span>
             </a>
@@ -1141,7 +1185,7 @@
         <div class="container">
             <div class="hero__content">
                 <div class="hero__badge">Новая коллекция 2026</div>
-                <h1 class="hero__title">Технологии для <span>твоего стиля</span> жизни</h1>
+                <h1 class="hero__title">Технологии, которые <span>меняют стиль жизни</span></h1>
                 <p class="hero__subtitle">Премиальная периферия и комплектующие для геймеров, профессионалов и всех, кто ценит качество. Бесплатная доставка от 5 000 ₽.</p>
                 <div class="hero__actions">
                     <a href="#catalog" class="btn btn--primary">Перейти в каталог →</a>
@@ -1158,6 +1202,11 @@
                 <span class="section__label">О компании</span>
                 <h2 class="section__title">История TechnoStore</h2>
                 <p class="section__subtitle">Мы помогаем людям находить идеальные технологии с 2015 года</p>
+            </div>
+            <div class="about__gallery animate-on-scroll">
+                <img class="about__img" src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80" alt="Механическая клавиатура с подсветкой" loading="lazy" width="800" height="600">
+                <img class="about__img" src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80" alt="Игровая компьютерная мышь" loading="lazy" width="800" height="600">
+                <img class="about__img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Игровые наушники" loading="lazy" width="800" height="600">
             </div>
             <div class="about__content">
                 <div class="about__text animate-on-scroll">
@@ -1202,7 +1251,7 @@
                     <p class="product-card__desc">RGB-подсветка, переключатели Cherry MX, горячая замена свитчей</p>
                     <div class="product-card__footer">
                         <span class="product-card__price">от 4 990 ₽</span>
-                        <button class="product-card__btn" aria-label="В корзину">+</button>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
                     </div>
                 </article>
                 <article class="product-card animate-on-scroll">
@@ -1211,7 +1260,7 @@
                     <p class="product-card__desc">Сенсоры до 30 000 DPI, эргономичный дизайн, беспроводные модели</p>
                     <div class="product-card__footer">
                         <span class="product-card__price">от 2 490 ₽</span>
-                        <button class="product-card__btn" aria-label="В корзину">+</button>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
                     </div>
                 </article>
                 <article class="product-card animate-on-scroll">
@@ -1220,7 +1269,7 @@
                     <p class="product-card__desc">Размеры от S до XXL, микро-текстура, RGB-подсветка по периметру</p>
                     <div class="product-card__footer">
                         <span class="product-card__price">от 1 290 ₽</span>
-                        <button class="product-card__btn" aria-label="В корзину">+</button>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
                     </div>
                 </article>
                 <article class="product-card animate-on-scroll">
@@ -1229,7 +1278,7 @@
                     <p class="product-card__desc">Объёмный звук 7.1, шумоподавление, съёмный микрофон, до 40ч работы</p>
                     <div class="product-card__footer">
                         <span class="product-card__price">от 6 990 ₽</span>
-                        <button class="product-card__btn" aria-label="В корзину">+</button>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
                     </div>
                 </article>
                 <article class="product-card animate-on-scroll">
@@ -1238,7 +1287,7 @@
                     <p class="product-card__desc">IPS/VA матрицы, 144–360 Гц, разрешение до 4K, HDR10+</p>
                     <div class="product-card__footer">
                         <span class="product-card__price">от 24 990 ₽</span>
-                        <button class="product-card__btn" aria-label="В корзину">+</button>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
                     </div>
                 </article>
                 <article class="product-card animate-on-scroll">
@@ -1247,7 +1296,7 @@
                     <p class="product-card__desc">Видеокарты, процессоры, SSD, оперативная память, блоки питания</p>
                     <div class="product-card__footer">
                         <span class="product-card__price">от 990 ₽</span>
-                        <button class="product-card__btn" aria-label="В корзину">+</button>
+                        <a href="#catalog" class="product-card__btn">Купить</a>
                     </div>
                 </article>
             </div>
@@ -1389,14 +1438,14 @@
                     <div>
                         <div class="contact-item__label" style="margin-bottom: 12px;">Мы в соцсетях</div>
                         <div class="socials">
-                            <a href="#" class="social-link" aria-label="Telegram">✈️</a>
-                            <a href="#" class="social-link" aria-label="VK">💬</a>
-                            <a href="#" class="social-link" aria-label="YouTube">▶️</a>
-                            <a href="#" class="social-link" aria-label="Discord">🎮</a>
+                            <a href="https://t.me/technostore" class="social-link" aria-label="Telegram" target="_blank" rel="noopener noreferrer">✈️</a>
+                            <a href="https://vk.com/technostore" class="social-link" aria-label="VK" target="_blank" rel="noopener noreferrer">💬</a>
+                            <a href="https://youtube.com/@technostore" class="social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer">▶️</a>
+                            <a href="https://discord.com" class="social-link" aria-label="Discord" target="_blank" rel="noopener noreferrer">🎮</a>
                         </div>
                     </div>
                 </div>
-                <form class="contact-form animate-on-scroll" action="#" method="post">
+                <form class="contact-form animate-on-scroll" id="contactForm" action="#" method="post">
                     <h3>Напишите нам</h3>
                     <div class="form-group">
                         <label for="name">Ваше имя</label>
@@ -1411,6 +1460,7 @@
                         <textarea id="message" name="message" placeholder="Ваш вопрос или пожелание..." required></textarea>
                     </div>
                     <button type="submit" class="btn btn--primary">Отправить сообщение</button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </div>
@@ -1452,6 +1502,33 @@
                 navList.classList.remove('active');
             });
         });
+
+        // Close mobile menu on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                burger.classList.remove('active');
+                navList.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu on click outside
+        document.addEventListener('click', (e) => {
+            if (!navList.classList.contains('active')) return;
+            if (navList.contains(e.target) || burger.contains(e.target)) return;
+            burger.classList.remove('active');
+            navList.classList.remove('active');
+        });
+
+        // Contact form: prevent page reload and show confirmation
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formStatus.textContent = 'Спасибо! Ваше сообщение отправлено — мы свяжемся с вами в ближайшее время.';
+                contactForm.reset();
+            });
+        }
     </script>
 
 </body>
